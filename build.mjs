@@ -295,7 +295,7 @@ async function main() {
   for (const f of ["styles.css", "main.js"]) {
     if (existsSync(path.join(ROOT, f))) await cp(path.join(ROOT, f), path.join(OUT, f));
   }
-  for (const d of ["assets", "admin"]) {
+  for (const d of ["assets", "admin", "card"]) {
     if (existsSync(path.join(ROOT, d)))
       await cp(path.join(ROOT, d), path.join(OUT, d), { recursive: true });
   }

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F6F2">
+<title>謝孟翔 Harry Hsieh｜數位名片 Digital Card</title>
+<meta property="og:title" content="謝孟翔 Harry Hsieh">
+<meta property="og:description" content="半導體課程・AI 教學・專題學習 ｜ Semiconductor · AI · Project-Based Learning">
+<style>
+  :root{--bg:#F7F6F2;--ink:#1B1B1B;--mute:#6B6B6B;--line:#E3E1DA;--accent:#1F3A5F;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--ink)}
+  body{font-family:"PingFang TC","Hiragino Sans","Noto Sans TC","Noto Sans JP","Microsoft JhengHei",system-ui,sans-serif;
+       min-height:100dvh;display:flex;justify-content:center;
+       padding:calc(32px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom))}
+  main{width:100%;max-width:400px;display:flex;flex-direction:column}
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .brand{display:flex;align-items:center;gap:10px}
+  .mark{width:28px;height:28px;color:var(--accent);flex-shrink:0}
+  .tag{font-size:12px;letter-spacing:.2em;color:var(--mute)}
+  .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+  .lang button{font:inherit;font-size:13px;border:0;background:none;color:var(--mute);padding:8px 12px;min-width:44px;cursor:pointer}
+  .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  h1{font-size:40px;font-weight:600;letter-spacing:.08em;margin-top:36px;line-height:1.2}
+  .sub{font-size:15px;letter-spacing:.08em;color:var(--mute);margin-top:6px}
+  .pron{font-size:13px;color:var(--mute);margin-top:4px}
+  .pos{font-size:19px;font-weight:500;color:var(--accent);margin-top:32px;line-height:1.6}
+  .rule{width:32px;height:2px;background:var(--accent);margin-top:32px}
+  .role{font-size:15px;line-height:1.8;margin-top:18px}
+  .role .m{color:var(--mute)}
+  .actions{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:48px}
+  .btn{display:block;width:100%;text-align:center;font:inherit;font-size:16px;font-weight:500;
+       padding:15px;border-radius:12px;text-decoration:none;cursor:pointer;
+       border:1px solid var(--line);background:#fff;color:var(--ink)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .row{display:flex;gap:12px}.row .btn{flex:1}
+  .note{font-size:12px;color:var(--mute);text-align:center;min-height:1em}
+  #qr{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;
+      align-items:center;justify-content:center;gap:24px;padding:24px}
+  #qr.on{display:flex}
+  #qr .code{width:min(72vw,300px);color:var(--ink);background:#fff;padding:20px;border-radius:16px}
+  #qr .code svg{display:block;width:100%;height:auto}
+  #qr p{font-size:15px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div class="brand"><svg aria-hidden="true" class="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><rect x="11" y="16" width="20" height="20" rx="3.2"/><rect x="15.6" y="20.6" width="10.8" height="10.8" rx="1.8" fill="currentColor" stroke="none"/><path d="M17 16v-4.6M25 16v-4.6M17 36v4.6M25 36v4.6M11 22H6.4M11 30H6.4M31 22h4.6M31 30h4.6"/><circle cx="17" cy="9.6" r="1.7" stroke-width="1.8"/><circle cx="25" cy="9.6" r="1.7" stroke-width="1.8"/><circle cx="17" cy="42.4" r="1.7" stroke-width="1.8"/><circle cx="25" cy="42.4" r="1.7" stroke-width="1.8"/><circle cx="4.6" cy="22" r="1.7" stroke-width="1.8"/><circle cx="4.6" cy="30" r="1.7" stroke-width="1.8"/><circle cx="37.4" cy="22" r="1.7" stroke-width="1.8"/><circle cx="37.4" cy="30" r="1.7" stroke-width="1.8"/><path d="M40 0.8 Q40.9 7.1 46 8 Q40.9 8.9 40 15.2 Q39.1 8.9 34 8 Q39.1 7.1 40 0.8Z" fill="currentColor" stroke="none"/></svg><div class="tag" data-t="tag">數位名片</div></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="zh" aria-pressed="true">中</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日</button>
+    </div>
+  </div>
+
+  <h1 data-t="name">謝孟翔</h1>
+  <div class="sub" data-t="sub">Harry Hsieh</div>
+  <div class="pron" data-t="pron" hidden></div>
+  <div class="pos" data-t="pos">半導體課程・AI 教學・專題學習</div>
+  <div class="rule"></div>
+  <div class="role">
+    <div data-t="role1">高雄市政府教育局　借調教師</div>
+    <div class="m" data-t="role2">高雄市立三民高中　物理教師</div>
+    <div class="m" data-t="place" hidden></div>
+  </div>
+
+  <div class="actions">
+    <a class="btn primary" id="vcf" href="/card/harry-hsieh.vcf" download data-t="save">加入聯絡人</a>
+    <div class="row">
+      <a class="btn" href="mailto:harryhsieh@icloud.com" data-t="email">寄 Email</a>
+      <button class="btn" id="share" type="button" data-t="share">分享名片</button>
+    </div>
+    <div class="row">
+      <a class="btn" href="https://harryhsieh.com" target="_blank" rel="noopener" data-t="web">個人網站</a>
+      <a class="btn" href="https://www.linkedin.com/in/%E5%AD%9F%E7%BF%94-%E8%AC%9D-329a82100/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <button class="btn" id="showqr" type="button" data-t="qr">顯示 QR 給對方掃</button>
+    <div class="note" id="note" aria-live="polite"></div>
+  </div>
+</main>
+
+<div id="qr" role="dialog" aria-label="QR Code">
+  <div class="code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path fill="currentColor" d="M0,0h1v1h-1zM1,0h1v1h-1zM2,0h1v1h-1zM3,0h1v1h-1zM4,0h1v1h-1zM5,0h1v1h-1zM6,0h1v1h-1zM8,0h1v1h-1zM10,0h1v1h-1zM12,0h1v1h-1zM13,0h1v1h-1zM14,0h1v1h-1zM16,0h1v1h-1zM17,0h1v1h-1zM18,0h1v1h-1zM20,0h1v1h-1zM22,0h1v1h-1zM23,0h1v1h-1zM24,0h1v1h-1zM25,0h1v1h-1zM26,0h1v1h-1zM27,0h1v1h-1zM28,0h1v1h-1zM0,1h1v1h-1zM6,1h1v1h-1zM9,1h1v1h-1zM10,1h1v1h-1zM13,1h1v1h-1zM14,1h1v1h-1zM15,1h1v1h-1zM17,1h1v1h-1zM19,1h1v1h-1zM22,1h1v1h-1zM28,1h1v1h-1zM0,2h1v1h-1zM2,2h1v1h-1zM3,2h1v1h-1zM4,2h1v1h-1zM6,2h1v1h-1zM10,2h1v1h-1zM12,2h1v1h-1zM14,2h1v1h-1zM17,2h1v1h-1zM18,2h1v1h-1zM20,2h1v1h-1zM22,2h1v1h-1zM24,2h1v1h-1zM25,2h1v1h-1zM26,2h1v1h-1zM28,2h1v1h-1zM0,3h1v1h-1zM2,3h1v1h-1zM3,3h1v1h-1zM4,3h1v1h-1zM6,3h1v1h-1zM8,3h1v1h-1zM9,3h1v1h-1zM10,3h1v1h-1zM18,3h1v1h-1zM19,3h1v1h-1zM22,3h1v1h-1zM24,3h1v1h-1zM25,3h1v1h-1zM26,3h1v1h-1zM28,3h1v1h-1zM0,4h1v1h-1zM2,4h1v1h-1zM3,4h1v1h-1zM4,4h1v1h-1zM6,4h1v1h-1zM8,4h1v1h-1zM10,4h1v1h-1zM18,4h1v1h-1zM22,4h1v1h-1zM24,4h1v1h-1zM25,4h1v1h-1zM26,4h1v1h-1zM28,4h1v1h-1zM0,5h1v1h-1zM6,5h1v1h-1zM8,5h1v1h-1zM9,5h1v1h-1zM16,5h1v1h-1zM17,5h1v1h-1zM18,5h1v1h-1zM19,5h1v1h-1zM22,5h1v1h-1zM28,5h1v1h-1zM0,6h1v1h-1zM1,6h1v1h-1zM2,6h1v1h-1zM3,6h1v1h-1zM4,6h1v1h-1zM5,6h1v1h-1zM6,6h1v1h-1zM8,6h1v1h-1zM10,6h1v1h-1zM12,6h1v1h-1zM14,6h1v1h-1zM16,6h1v1h-1zM18,6h1v1h-1zM20,6h1v1h-1zM22,6h1v1h-1zM23,6h1v1h-1zM24,6h1v1h-1zM25,6h1v1h-1zM26,6h1v1h-1zM27,6h1v1h-1zM28,6h1v1h-1zM8,7h1v1h-1zM9,7h1v1h-1zM12,7h1v1h-1zM13,7h1v1h-1zM15,7h1v1h-1zM16,7h1v1h-1zM17,7h1v1h-1zM18,7h1v1h-1zM19,7h1v1h-1zM20,7h1v1h-1zM0,8h1v1h-1zM4,8h1v1h-1zM6,8h1v1h-1zM7,8h1v1h-1zM8,8h1v1h-1zM9,8h1v1h-1zM13,8h1v1h-1zM17,8h1v1h-1zM20,8h1v1h-1zM21,8h1v1h-1zM22,8h1v1h-1zM23,8h1v1h-1zM24,8h1v1h-1zM25,8h1v1h-1zM28,8h1v1h-1zM0,9h1v1h-1zM2,9h1v1h-1zM4,9h1v1h-1zM5,9h1v1h-1zM7,9h1v1h-1zM10,9h1v1h-1zM12,9h1v1h-1zM13,9h1v1h-1zM14,9h1v1h-1zM16,9h1v1h-1zM18,9h1v1h-1zM21,9h1v1h-1zM22,9h1v1h-1zM23,9h1v1h-1zM24,9h1v1h-1zM25,9h1v1h-1zM26,9h1v1h-1zM27,9h1v1h-1zM28,9h1v1h-1zM3,10h1v1h-1zM4,10h1v1h-1zM6,10h1v1h-1zM9,10h1v1h-1zM16,10h1v1h-1zM17,10h1v1h-1zM20,10h1v1h-1zM21,10h1v1h-1zM23,10h1v1h-1zM24,10h1v1h-1zM28,10h1v1h-1zM2,11h1v1h-1zM4,11h1v1h-1zM8,11h1v1h-1zM14,11h1v1h-1zM17,11h1v1h-1zM18,11h1v1h-1zM19,11h1v1h-1zM22,11h1v1h-1zM23,11h1v1h-1zM25,11h1v1h-1zM27,11h1v1h-1zM28,11h1v1h-1zM1,12h1v1h-1zM3,12h1v1h-1zM4,12h1v1h-1zM5,12h1v1h-1zM6,12h1v1h-1zM9,12h1v1h-1zM10,12h1v1h-1zM11,12h1v1h-1zM12,12h1v1h-1zM13,12h1v1h-1zM14,12h1v1h-1zM15,12h1v1h-1zM16,12h1v1h-1zM17,12h1v1h-1zM19,12h1v1h-1zM20,12h1v1h-1zM21,12h1v1h-1zM23,12h1v1h-1zM27,12h1v1h-1zM1,13h1v1h-1zM3,13h1v1h-1zM4,13h1v1h-1zM5,13h1v1h-1zM7,13h1v1h-1zM8,13h1v1h-1zM9,13h1v1h-1zM10,13h1v1h-1zM11,13h1v1h-1zM12,13h1v1h-1zM22,13h1v1h-1zM23,13h1v1h-1zM24,13h1v1h-1zM25,13h1v1h-1zM26,13h1v1h-1zM27,13h1v1h-1zM28,13h1v1h-1zM2,14h1v1h-1zM4,14h1v1h-1zM6,14h1v1h-1zM9,14h1v1h-1zM11,14h1v1h-1zM13,14h1v1h-1zM14,14h1v1h-1zM15,14h1v1h-1zM21,14h1v1h-1zM23,14h1v1h-1zM24,14h1v1h-1zM25,14h1v1h-1zM26,14h1v1h-1zM28,14h1v1h-1zM1,15h1v1h-1zM4,15h1v1h-1zM9,15h1v1h-1zM12,15h1v1h-1zM13,15h1v1h-1zM15,15h1v1h-1zM16,15h1v1h-1zM17,15h1v1h-1zM19,15h1v1h-1zM20,15h1v1h-1zM21,15h1v1h-1zM22,15h1v1h-1zM23,15h1v1h-1zM27,15h1v1h-1zM28,15h1v1h-1zM1,16h1v1h-1zM4,16h1v1h-1zM6,16h1v1h-1zM7,16h1v1h-1zM9,16h1v1h-1zM11,16h1v1h-1zM12,16h1v1h-1zM13,16h1v1h-1zM17,16h1v1h-1zM20,16h1v1h-1zM21,16h1v1h-1zM23,16h1v1h-1zM27,16h1v1h-1zM0,17h1v1h-1zM1,17h1v1h-1zM3,17h1v1h-1zM8,17h1v1h-1zM9,17h1v1h-1zM10,17h1v1h-1zM11,17h1v1h-1zM13,17h1v1h-1zM14,17h1v1h-1zM16,17h1v1h-1zM18,17h1v1h-1zM20,17h1v1h-1zM21,17h1v1h-1zM22,17h1v1h-1zM23,17h1v1h-1zM24,17h1v1h-1zM25,17h1v1h-1zM27,17h1v1h-1zM28,17h1v1h-1zM2,18h1v1h-1zM5,18h1v1h-1zM6,18h1v1h-1zM9,18h1v1h-1zM10,18h1v1h-1zM11,18h1v1h-1zM12,18h1v1h-1zM16,18h1v1h-1zM17,18h1v1h-1zM18,18h1v1h-1zM21,18h1v1h-1zM22,18h1v1h-1zM26,18h1v1h-1zM28,18h1v1h-1zM2,19h1v1h-1zM3,19h1v1h-1zM4,19h1v1h-1zM7,19h1v1h-1zM9,19h1v1h-1zM12,19h1v1h-1zM14,19h1v1h-1zM17,19h1v1h-1zM23,19h1v1h-1zM27,19h1v1h-1zM28,19h1v1h-1zM0,20h1v1h-1zM1,20h1v1h-1zM2,20h1v1h-1zM3,20h1v1h-1zM6,20h1v1h-1zM7,20h1v1h-1zM8,20h1v1h-1zM11,20h1v1h-1zM12,20h1v1h-1zM13,20h1v1h-1zM14,20h1v1h-1zM15,20h1v1h-1zM16,20h1v1h-1zM18,20h1v1h-1zM20,20h1v1h-1zM21,20h1v1h-1zM22,20h1v1h-1zM23,20h1v1h-1zM24,20h1v1h-1zM25,20h1v1h-1zM28,20h1v1h-1zM8,21h1v1h-1zM10,21h1v1h-1zM17,21h1v1h-1zM18,21h1v1h-1zM19,21h1v1h-1zM20,21h1v1h-1zM24,21h1v1h-1zM28,21h1v1h-1zM0,22h1v1h-1zM1,22h1v1h-1zM2,22h1v1h-1zM3,22h1v1h-1zM4,22h1v1h-1zM5,22h1v1h-1zM6,22h1v1h-1zM8,22h1v1h-1zM10,22h1v1h-1zM11,22h1v1h-1zM12,22h1v1h-1zM13,22h1v1h-1zM14,22h1v1h-1zM15,22h1v1h-1zM18,22h1v1h-1zM19,22h1v1h-1zM20,22h1v1h-1zM22,22h1v1h-1zM24,22h1v1h-1zM25,22h1v1h-1zM26,22h1v1h-1zM28,22h1v1h-1zM0,23h1v1h-1zM6,23h1v1h-1zM11,23h1v1h-1zM13,23h1v1h-1zM15,23h1v1h-1zM16,23h1v1h-1zM19,23h1v1h-1zM20,23h1v1h-1zM24,23h1v1h-1zM0,24h1v1h-1zM2,24h1v1h-1zM3,24h1v1h-1zM4,24h1v1h-1zM6,24h1v1h-1zM8,24h1v1h-1zM9,24h1v1h-1zM10,24h1v1h-1zM12,24h1v1h-1zM13,24h1v1h-1zM19,24h1v1h-1zM20,24h1v1h-1zM21,24h1v1h-1zM22,24h1v1h-1zM23,24h1v1h-1zM24,24h1v1h-1zM25,24h1v1h-1zM28,24h1v1h-1zM0,25h1v1h-1zM2,25h1v1h-1zM3,25h1v1h-1zM4,25h1v1h-1zM6,25h1v1h-1zM13,25h1v1h-1zM14,25h1v1h-1zM16,25h1v1h-1zM18,25h1v1h-1zM20,25h1v1h-1zM21,25h1v1h-1zM27,25h1v1h-1zM0,26h1v1h-1zM2,26h1v1h-1zM3,26h1v1h-1zM4,26h1v1h-1zM6,26h1v1h-1zM10,26h1v1h-1zM11,26h1v1h-1zM13,26h1v1h-1zM16,26h1v1h-1zM17,26h1v1h-1zM19,26h1v1h-1zM21,26h1v1h-1zM25,26h1v1h-1zM26,26h1v1h-1zM27,26h1v1h-1zM28,26h1v1h-1zM0,27h1v1h-1zM6,27h1v1h-1zM9,27h1v1h-1zM11,27h1v1h-1zM12,27h1v1h-1zM17,27h1v1h-1zM18,27h1v1h-1zM20,27h1v1h-1zM21,27h1v1h-1zM23,27h1v1h-1zM25,27h1v1h-1zM27,27h1v1h-1zM28,27h1v1h-1zM0,28h1v1h-1zM1,28h1v1h-1zM2,28h1v1h-1zM3,28h1v1h-1zM4,28h1v1h-1zM5,28h1v1h-1zM6,28h1v1h-1zM8,28h1v1h-1zM9,28h1v1h-1zM10,28h1v1h-1zM12,28h1v1h-1zM15,28h1v1h-1zM16,28h1v1h-1zM18,28h1v1h-1zM20,28h1v1h-1zM21,28h1v1h-1zM25,28h1v1h-1zM27,28h1v1h-1z"/></svg></div>
+  <p data-t="scan">用相機掃描，就能打開這張名片</p>
+  <button class="btn" id="closeqr" type="button" style="max-width:240px" data-t="close">關閉</button>
+</div>
+
+<script>
+  const T = {
+    zh: { tag:'數位名片', name:'謝孟翔', sub:'Harry Hsieh', pron:'', pos:'半導體課程・AI 教學・專題學習',
+          role1:'高雄市政府教育局　借調教師', role2:'高雄市立三民高中　物理教師', place:'',
+          save:'加入聯絡人', email:'寄 Email', share:'分享名片', web:'個人網站', qr:'顯示 QR 給對方掃',
+          scan:'用相機掃描，就能打開這張名片', close:'關閉', copied:'已複製連結',
+          vcf:'/card/harry-hsieh.vcf', html:'zh-Hant', text:'半導體課程・AI 教學・專題學習' },
+    en: { tag:'DIGITAL CARD', name:'Harry HSIEH', sub:'謝孟翔', pron:'“Hsieh” sounds like “Shyeh”', pos:'Semiconductor · AI · Project-Based Learning',
+          role1:'Teacher on Secondment, Education Bureau, Kaohsiung City Government', role2:'Physics Teacher, Sanmin Senior High School', place:'Kaohsiung, Taiwan',
+          save:'Save Contact', email:'Email', share:'Share', web:'Website', qr:'Show QR Code',
+          scan:'Scan with your camera to open this card', close:'Close', copied:'Link copied',
+          vcf:'/card/harry-hsieh-en.vcf', html:'en', text:'Semiconductor · AI · Project-Based Learning' },
+    ja: { tag:'デジタル名刺', name:'謝 孟翔', sub:'シエ・モンシャン ／ Harry Hsieh', pron:'', pos:'半導体カリキュラム・AI 教育・プロジェクト学習',
+          role1:'高雄市政府教育局　出向教員', role2:'高雄市立三民高級中学　物理教員', place:'台湾・高雄',
+          save:'連絡先に追加', email:'メール', share:'名刺を共有', web:'個人サイト', qr:'QR コードを表示',
+          scan:'カメラで読み取ると、この名刺が開きます', close:'閉じる', copied:'リンクをコピーしました',
+          vcf:'/card/harry-hsieh-ja.vcf', html:'ja', text:'半導体カリキュラム・AI 教育・プロジェクト学習' }
+  };
+  let cur = 'zh';
+  function setLang(l) {
+    cur = T[l] ? l : 'zh';
+    const t = T[cur];
+    document.documentElement.lang = t.html;
+    document.querySelectorAll('[data-t]').forEach(el => {
+      const v = t[el.dataset.t];
+      el.textContent = v || '';
+      if (el.dataset.t === 'pron' || el.dataset.t === 'place') el.hidden = !v;
+    });
+    document.getElementById('vcf').setAttribute('href', t.vcf);
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === cur)));
+  }
+  document.querySelectorAll('.lang button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+  const q = new URLSearchParams(location.search).get('lang');
+  const nav = (navigator.language || 'zh').toLowerCase();
+  setLang(q || (nav.startsWith('ja') ? 'ja' : nav.startsWith('zh') ? 'zh' : 'en'));
+
+  const url = location.origin + location.pathname;
+  const note = document.getElementById('note');
+  document.getElementById('share').onclick = async () => {
+    if (navigator.share) {
+      try { await navigator.share({ title: '謝孟翔 Harry Hsieh', text: T[cur].text, url }); } catch (e) {}
+    } else {
+      try { await navigator.clipboard.writeText(url); note.textContent = T[cur].copied; }
+      catch (e) { note.textContent = url; }
+    }
+  };
+  const qr = document.getElementById('qr');
+  document.getElementById('showqr').onclick = () => qr.classList.add('on');
+  document.getElementById('closeqr').onclick = () => qr.classList.remove('on');
+</script>
+</body>
+</html>
