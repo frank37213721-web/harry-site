@@ -14,7 +14,8 @@
 
 | 檔案 | 說明 |
 |------|------|
-| `index.html` | 首頁內容 |
+| `content/home.html`、`home.en.html`、`home.ja.html` | 首頁內容（中／英／日） |
+| `content/about.html`、`about.en.html`、`about.ja.html` | 關於頁內容（中／英／日） |
 | `styles.css` | 全站樣式與動畫 |
 | `main.js` | 捲動陰影、進場動畫、錨點平滑捲動 |
 | `build.mjs` | 建置腳本：Markdown → 文章頁，靜態檔複製到 `dist/` |
@@ -49,4 +50,4 @@ cd dist && python3 -m http.server 8080
 
 ## 之後要改首頁內容
 
-編輯 `index.html` 對應區塊，commit + push。聯絡信箱搜尋 `harryhsieh@icloud.com`。
+編輯 `content/home.html`（中文）對應區塊；英文、日文版在 `home.en.html`、`home.ja.html`，改文案時三份要一起改。commit + push。導覽、頁尾、軟體服務與文章列表的各語言文字在 `build.mjs` 的 `L` 物件。聯絡信箱搜尋 `harryhsieh@icloud.com`。

@@ -459,3 +459,53 @@ body.toc-open { overflow: hidden; }
   }
   .toc-backdrop { background: rgba(0, 0, 0, .5); }
 }
+
+/* =========================================================
+   多語系：語言切換、EN／JA 的字體與行長調整
+   ========================================================= */
+.header-right { display: flex; align-items: center; gap: 28px; }
+.lang-switch { display: inline-flex; align-items: center; padding: 2px; border: 1px solid var(--line-2); border-radius: 999px; }
+.lang-switch a { padding: 2px 11px; border-radius: 999px; font-size: .82rem; font-weight: 600; letter-spacing: .04em; line-height: 1.7; color: var(--ink-2); transition: color .2s var(--ease), background-color .2s var(--ease); }
+.lang-switch a:hover { color: var(--ink); }
+.lang-switch a[aria-current="page"] { background: var(--ink); color: var(--bg); }
+.site-header.on-dark:not(.scrolled) .lang-switch { border-color: rgba(255, 255, 255, .42); }
+.site-header.on-dark:not(.scrolled) .lang-switch a { color: rgba(255, 255, 255, .88); }
+.site-header.on-dark:not(.scrolled) .lang-switch a:hover { color: #fff; }
+.site-header.on-dark:not(.scrolled) .lang-switch a[aria-current="page"] { background: #fff; color: var(--navy); }
+
+.lang-note { margin: 0 0 1.2em !important; font-size: .88rem; color: var(--ink-3) !important; }
+
+html[lang="ja"] body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", Meiryo, "PingFang TC", sans-serif; }
+html[lang="en"] body { line-height: 1.75; }
+html[lang="en"] .row-body p, html[lang="en"] .product p { max-width: 35em; }
+html[lang="en"] .sessions p { max-width: none; }
+html[lang="en"] .statement-list { font-size: clamp(1.35rem, .8rem + 1.5vw, 2rem); letter-spacing: -.01em; }
+html[lang="ja"] .statement-list { font-size: clamp(1.3rem, .75rem + 1.7vw, 2.1rem); }
+html[lang="ja"] .row-body p { max-width: 40em; }
+.statement-list span { text-wrap: balance; }
+html[lang="en"] .row-label, html[lang="ja"] .row-label { letter-spacing: .04em; }
+html[lang="en"] .door-kicker { letter-spacing: .1em; }
+
+/* 平板與手機：頁首分兩列（品牌＋語言切換／導覽） */
+@media (max-width: 900px) {
+  :root { --header-h: 84px; }
+  .header-inner { flex-wrap: wrap; align-content: center; row-gap: 4px; }
+  .header-right { display: contents; }
+  .brand { order: 1; }
+  .lang-switch { order: 2; }
+  .site-nav { order: 3; width: 100%; gap: 20px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .site-nav::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 640px) {
+  .site-nav { gap: 16px; }
+  .site-nav a { font-size: .92rem; }
+  html[lang="en"] .statement-list { font-size: clamp(1.1rem, 5vw, 1.4rem); }
+  html[lang="ja"] .statement-list { font-size: clamp(1rem, 4.5vw, 1.3rem); }
+}
+@media (max-width: 440px) {
+  html:not([lang="zh-Hant"]) .brand-zh { display: none; }
+  html:not([lang="zh-Hant"]) .brand-en { display: inline; margin-left: 0; color: inherit !important; font-weight: 700; }
+  .site-nav { gap: 11px; }
+  .site-nav a { font-size: .88rem; }
+}
+html[lang="ja"] .statement-list span { word-break: keep-all; overflow-wrap: anywhere; }
