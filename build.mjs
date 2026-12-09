@@ -116,7 +116,7 @@ const HEADER = `
   <div class="wrap header-inner">
     <a class="brand" href="/"><span class="brand-zh">北極星</span><span class="brand-en">Polaris</span></a>
     <nav class="site-nav" aria-label="主選單">
-      <a href="/#about">關於</a>
+      <a href="/about">關於</a>
       <a href="https://workshop.harryhsieh.com/teachandlearning/" target="_blank" rel="noopener">工作坊 ↗</a>
       <a href="/software">軟體服務</a>
       <a href="/articles">文章</a>
@@ -275,6 +275,22 @@ const softwarePage = () =>
   </section>`,
   });
 
+const aboutPage = (body) =>
+  page({
+    title: `關於我｜${SITE}`,
+    description: "謝孟翔 Harry：十五年理化／物理教師、師鐸獎得主。我的故事、我相信的事，以及教學實績。",
+    content: `
+  <section class="page-hero">
+    <div class="wrap">
+      <h1 class="page-title reveal">關於我</h1>
+      <p class="page-sub reveal">我的故事、我相信的事，以及我擅長的事。</p>
+    </div>
+  </section>
+  <div class="wrap">
+${body}
+  </div>`,
+  });
+
 const hash8 = (...buffers) => {
   const h = crypto.createHash("md5");
   for (const b of buffers) h.update(b);
@@ -353,6 +369,13 @@ async function main() {
   const listHtml = indexPage(articles);
   await writeFile(path.join(OUT, "articles.html"), listHtml);
   await writeFile(path.join(OUT, "articles", "index.html"), listHtml);
+  const aboutSrc = path.join(ROOT, "content", "about.html");
+  if (existsSync(aboutSrc)) {
+    const aboutHtml = aboutPage(await readFile(aboutSrc, "utf8"));
+    await mkdir(path.join(OUT, "about"), { recursive: true });
+    await writeFile(path.join(OUT, "about.html"), aboutHtml);
+    await writeFile(path.join(OUT, "about", "index.html"), aboutHtml);
+  }
   const softwareHtml = softwarePage();
   await mkdir(path.join(OUT, "software"), { recursive: true });
   await writeFile(path.join(OUT, "software.html"), softwareHtml);

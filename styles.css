@@ -286,11 +286,26 @@ section[id] { scroll-margin-top: 84px; }
 .planned li:last-child { border-bottom: 1px solid var(--line); }
 .soon { color: var(--ink-3); font-size: .92rem; }
 
+/* ---------- 首頁三個入口 ---------- */
+.doors { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin: .4em 0 0; }
+@media (min-width: 900px) { .doors { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.door {
+  display: flex; flex-direction: column;
+  padding: 22px 22px 20px;
+  border: 1px solid var(--line-2); border-radius: 16px; background: var(--card);
+  transition: border-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.door:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: var(--shadow); }
+.door-kicker { font-size: .78rem; font-weight: 600; letter-spacing: .12em; color: var(--ink-3); }
+.door h3 { margin: .45em 0 .4em; font-size: 1.1rem; font-weight: 700; }
+.door p { margin: 0 0 1em; font-size: .94rem; color: var(--ink-2); }
+.door-go { margin-top: auto; font-size: .9rem; font-weight: 600; color: var(--ink); }
+
 /* ---------- 軟體服務 ---------- */
 .products { list-style: none; margin: 1.6em 0 1.2em; padding: 0; display: grid; gap: 18px; }
 .product { padding: 28px 30px; }
 .product-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
-.product h2 { margin: 0; font-size: 1.5rem; font-weight: 700; }
+.product h2, .product h3 { margin: 0; font-size: 1.5rem; font-weight: 700; }
 .product-tag { margin: .5em 0 .8em; font-weight: 600; color: var(--ink); }
 .product p { max-width: 40em; color: var(--ink-2); }
 .product-links { margin: 1.2em 0 0 !important; }
